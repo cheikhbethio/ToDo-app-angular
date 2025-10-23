@@ -1,0 +1,21 @@
+<form (ngSubmit)="onSubmit()" [formGroup]="taskForm">
+  <div class="mb-3">
+    <label for="titleInput" class="form-label">Title *</label>
+    <input type="text" class="form-control" id="titleInput" aria-describedby="titleHelp" formControlName="title" [ngClass]="{'is-invalid': isInvalidFormControl('title')}">
+		<app-error-display *ngIf="isInvalidFormControl('title')" [errorMessage]="'Title is required and must be at least 3 characters long'"/>
+  </div>
+  <div class="mb-3">
+    <label for="descriptionInput" class="form-label">Description *</label>
+    <input type="text" class="form-control" id="descriptionInput" aria-describedby="descriptionHelp" formControlName="description" [ngClass]="{'is-invalid': isInvalidFormControl('description')}">
+		<app-error-display *ngIf="isInvalidFormControl('description')" [errorMessage]="'Description is required and must be at least 3 characters long'"/>
+  </div>
+  <div class="mb-3">
+    <label for="categoryInput" class="form-label">Category *</label>
+		<select class="form-select" aria-label="Category select" formControlName="category" [ngClass]="{'is-invalid': isInvalidFormControl('category')}">
+			@for (category of categoryNames; track $index) {
+				<option [value]="category">{{ category }}</option>
+			}
+		</select>
+		<app-error-display *ngIf="isInvalidFormControl('category')" [errorMessage]="'Category is required'"/>
+  </div> <button type="submit" class="btn btn-primary" [disabled]="taskForm.invalid">Submit</button>
+</form>

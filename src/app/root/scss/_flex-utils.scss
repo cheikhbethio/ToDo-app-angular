@@ -1,0 +1,115 @@
+/* =====================================================
+   FLEX UTILITIES COMPACT SYSTEM
+   u-flex-[direction]-[justify]-[align]
+   Exemple : .u-flex-row-center-center
+   ===================================================== */
+
+/* --- CONFIG --- */
+
+$u-directions: (
+  row: row,
+  rowr: row-reverse,
+  col: column,
+  colr: column-reverse
+);
+
+$u-justify: (
+  start: flex-start,
+  end: flex-end,
+  center: center,
+  between: space-between,
+  around: space-around,
+  evenly: space-evenly
+);
+
+$u-align: (
+  start: flex-start,
+  end: flex-end,
+  center: center,
+  baseline: baseline,
+  stretch: stretch
+);
+
+$u-gap-scale: (2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48);
+
+$u-widths: ( 10, 20, 25, 33, 40, 50, 60, 66, 75, 80, 90, 100);
+
+$u-breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px
+);
+
+/* --- CORE FLEX COMBOS --- */
+
+@each $dir-name, $dir-val in $u-directions {
+  @each $j-name, $j-val in $u-justify {
+    @each $a-name, $a-val in $u-align {
+      .u-flex-#{$dir-name}-#{$j-name}-#{$a-name} {
+        display: flex;
+        flex-direction: #{$dir-val};
+        justify-content: #{$j-val};
+        align-items: #{$a-val};
+      }
+    }
+  }
+}
+
+/* Responsive versions (.u-flex-row-center-center--md) */
+@each $bp, $width in $u-breakpoints {
+  @media (min-width: #{$width}) {
+    @each $dir-name, $dir-val in $u-directions {
+      @each $j-name, $j-val in $u-justify {
+        @each $a-name, $a-val in $u-align {
+          .u-flex-#{$dir-name}-#{$j-name}-#{$a-name}--#{$bp} {
+            display: flex;
+            flex-direction: #{$dir-val};
+            justify-content: #{$j-val};
+            align-items: #{$a-val};
+          }
+        }
+      }
+    }
+  }
+}
+
+/* --- GAP SYSTEM --- */
+
+@each $g in $u-gap-scale {
+  .u-gap-#{$g} { gap: #{$g}px; }
+  .u-gapx-#{$g} { column-gap: #{$g}px; }
+  .u-gapy-#{$g} { row-gap: #{$g}px; }
+}
+
+/* Responsive gaps (.u-gap-16--md) */
+@each $bp, $width in $u-breakpoints {
+  @media (min-width: #{$width}) {
+    @each $g in $u-gap-scale {
+      .u-gap-#{$g}--#{$bp} { gap: #{$g}px; }
+      .u-gapx-#{$g}--#{$bp} { column-gap: #{$g}px; }
+      .u-gapy-#{$g}--#{$bp} { row-gap: #{$g}px; }
+    }
+  }
+}
+
+/* --- WIDTH SYSTEM --- */
+
+@each $w in $u-widths {
+	.u-w-#{$w} { width: $w * 1%; }
+}
+
+/* Responsive width (.u-w-50--md) */
+@each $bp, $width in $u-breakpoints {
+  @media (min-width: #{$width}) {
+    @each $w in $u-widths {
+			.u-w-#{$w}--#{$bp} { width: $w * 1%; }
+    }
+  }
+}
+
+/* Special values */
+.u-w-auto { width: auto; }
+.u-w-full { width: 100%; }
+.u-w-min { width: min-content; }
+.u-w-max { width: max-content; }

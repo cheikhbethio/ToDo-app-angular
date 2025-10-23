@@ -1,0 +1,28 @@
+<div class="filter">
+	@for (status of statuses; track $index) {
+		<button
+			type="button" 
+			class="btn btn-sm" 
+			[ngClass]="isActiveStatus(status.name) ? 'btn-success' : 'btn-light'" (click)="setActiveStatus(status)">
+			{{ status.name }} <span class="badge text-bg-secondary">{{ getStatusNumber(status.name) }}</span>
+		</button>
+	}
+	<button 
+			type="button" 
+			class="btn btn-sm" 
+			[ngClass]="selectedStatus ?  'btn-light' : 'btn-success'" (click)="setActiveStatus(null)">
+			All <span class="badge text-bg-secondary">{{ allStatusCount }}</span>
+	</button>
+</div>
+
+<ul class="list-group">
+	@for (task of tasks | filterObjectList: selectedStatus?.name  ; track $index) {
+		<li class="list-group-item d-flex justify-content-between align-items-center">
+			<div class="u-flex-row-center-center u-gap-20">
+				<mat-icon (click)="editTask(task)" class="cursor-pointer">edit</mat-icon>
+				{{ task.title }}
+			</div>
+			<span class="badge text-bg-primary rounded-pill">{{ task.status }}</span>
+		</li>
+	}
+</ul>

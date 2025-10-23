@@ -1,0 +1,37 @@
+<form  *ngIf="taskForm" (ngSubmit)="onSubmit()" [formGroup]="taskForm" class="edit-form u-flex-col-center-start">
+		<h2>  Éditer une tâche</h2>
+		<mat-form-field appearance="fill" class="full-width">
+			<mat-label>Title</mat-label>
+			<input matInput name="name" formControlName="title">
+
+			@if (taskForm.get('title')?.invalid) {
+				<mat-error>Title is required and must be at least 3 characters long</mat-error>
+			}
+		</mat-form-field>
+
+		<mat-form-field appearance="fill" class="full-width">
+			<mat-label>Description</mat-label>
+			<input matInput name="description" formControlName="description"/>
+			@if (taskForm.get('description')?.invalid) {
+				<mat-error>Description is required and must be at least 3 characters long</mat-error>
+			}
+		</mat-form-field>
+
+		<mat-form-field appearance="fill" class="full-width">
+			<mat-label>Categorie</mat-label>
+			<mat-select name="category" formControlName="category">
+				@for (category of categoryNames; track $index) {
+					<mat-option [value]="category">{{ category }}</mat-option>
+				}
+			</mat-select>
+			@if (taskForm.get('category')?.invalid) {
+				<mat-error>Category is required</mat-error>
+			}
+		</mat-form-field>
+
+		<div class="edit-action w-100 u-flex-row-center-center u-gap-48">
+			<button mat-raised-button color="primary" type="submit" [disabled]="!taskForm.valid">Enregistrer</button>
+			<button mat-raised-button type="reset" type="button" (click)="cancel()">Annuler</button>
+			<button mat-raised-button color="warn" type="button" (click)="delete()">Supprimer</button>
+		</div>
+</form>

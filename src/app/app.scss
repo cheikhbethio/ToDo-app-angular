@@ -1,0 +1,208 @@
+/* ===============================
+   Tasks Page (Angular + Material + Bootstrap)
+   =============================== */
+
+.main-content {
+  --bg: #ffffff;
+  --text: #1f2937;        // gris très foncé
+  --muted: #6b7280;       // gris moyen
+  --divider: #e5e7eb;     // gris clair
+
+  /* Couleurs des catégories */
+  --health: #6b8cff;      // bleu lavande (icône cœur)
+  --work: #78d69a;        // vert menthe
+  --mental: #d9b6df;      // mauve clair
+  --others: #d1d5db;      // gris badge dossier
+
+  color: var(--text);
+  background: var(--bg);
+
+	padding: 0 20px;
+
+  /* Titre "Tasks 26 Dec" */
+  .tasks-header {
+    // margin-bottom: 1rem;
+		padding: 20px;
+
+    .title {
+      font-weight: 800;
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    .date {
+      margin-left: .5rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+  }
+
+  /* ====== Cartes catégories (4 tuiles) ====== */
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.25rem;
+
+    @media (min-width: 768px) {
+      gap: 1.25rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .category-card {
+    position: relative;
+    padding: 1rem 1rem 1rem 1rem;
+    border-radius: 14px;
+    background: #f8fafc; // fond très clair
+    box-shadow: 0 1px 0 rgba(0,0,0,.04) inset;
+    // display: grid;
+    // grid-template-columns: auto 1fr;
+    // align-items: center;
+    column-gap: .75rem;
+    min-height: 84px;
+
+    /* pastille icône */
+    .icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;   // si tu utilises un icon-font / material icon
+      background: #eef2ff; /* fallback */
+    }
+
+    .stats {
+      line-height: 1.1;
+
+      .count {
+        font-weight: 800;
+        font-size: 28px;
+        margin-bottom: .25rem;
+      }
+
+      .label {
+        font-weight: 600;
+        color: var(--muted);
+      }
+    }
+
+    /* Variantes de couleur */
+    &.health {
+      background: color-mix(in srgb, var(--health) 10%, white);
+      .icon { background: color-mix(in srgb, var(--health) 20%, white); color: var(--health); }
+    }
+
+    &.work {
+      background: color-mix(in srgb, var(--work) 12%, white);
+      .icon { background: color-mix(in srgb, var(--work) 22%, white); color: #149e55; }
+    }
+
+    &.mental {
+      background: color-mix(in srgb, var(--mental) 12%, white);
+      .icon { background: color-mix(in srgb, var(--mental) 22%, white); color: #a855f7; }
+    }
+
+    &.others {
+      background: color-mix(in srgb, var(--others) 12%, white);
+      .icon { background: color-mix(in srgb, var(--others) 22%, white); color: #6b7280; }
+    }
+  }
+
+  /* ====== Liste des tâches ====== */
+  .tasks-list {
+    background: var(--bg);
+    border-radius: 12px;
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      padding: .875rem 0;
+      border-top: 1px solid var(--divider);
+
+      &:first-child { border-top: 0; }
+
+      /* Mat Checkbox spacing */
+      .mat-mdc-checkbox,
+      .form-check {  // Bootstrap fallback
+        margin-top: .15rem;
+      }
+
+      .content {
+        flex: 1 1 auto;
+
+        .title {
+          font-weight: 600;
+          font-size: 16px;
+        }
+
+        .meta {
+          margin-top: .35rem;
+          display: flex;
+          gap: .5rem;
+          align-items: center;
+        }
+
+        /* petit badge catégorie */
+        .pill {
+          display: inline-block;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: .4px;
+          padding: .22rem .5rem;
+          border-radius: 8px;
+          text-transform: uppercase;
+          background: #eef2ff;
+          color: #4f46e5;
+
+          &.health { background: color-mix(in srgb, var(--health) 18%, white); color: var(--health); }
+          &.work { background: color-mix(in srgb, var(--work) 18%, white); color: #149e55; }
+          &.mental { background: color-mix(in srgb, var(--mental) 18%, white); color: #a855f7; }
+          &.others { background: color-mix(in srgb, var(--others) 22%, white); color: #4b5563; }
+        }
+      }
+    }
+  }
+
+  /* ====== Intégration Material ====== */
+  // Harmonise la taille & couleur des cases Material
+  .mat-mdc-checkbox .mdc-checkbox__background {
+    border-radius: 6px;
+  }
+
+  .mat-mdc-checkbox.mat-accent {
+    --mdc-checkbox-selected-focus-state-layer-color: var(--health);
+    --mdc-checkbox-selected-hover-state-layer-color: var(--health);
+    --mdc-checkbox-selected-pressed-state-layer-color: var(--health);
+    --mdc-checkbox-selected-icon-color: #fff;
+    --mdc-checkbox-selected-checkmark-color: #fff;
+    --mdc-checkbox-selected-focus-icon-color: #fff;
+    --mdc-checkbox-selected-hover-icon-color: #fff;
+    --mdc-checkbox-selected-pressed-icon-color: #fff;
+    --mdc-checkbox-selected-container-color: var(--health);
+  }
+
+  /* ====== Mode sombre (auto) ====== */
+  @media (prefers-color-scheme: dark) {
+    --bg: #0b0f14;
+    --text: #e5e7eb;
+    --muted: #9aa4b2;
+    --divider: #1f2937;
+
+    .category-card {
+      box-shadow: none;
+      background: #0f141b;
+    }
+
+    .tasks-list .task-item {
+      border-color: #111827;
+    }
+  }
+
+	.factory-container {
+		margin-top: 20px;
+	}	
+}
