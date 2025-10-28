@@ -3,12 +3,16 @@ import { RouterOutlet } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { Category, Status, Task } from './app.type';
 import { MatIconModule } from '@angular/material/icon';
-import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { DataTaskService } from './core/store/data-task-service';
-import { DataCatStatusService } from './core/store/data-cat-status-service';
+import { DataCatStatusService } from './core/repository/data-cat-status-service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Root } from './core/components/root/root';
+import { loadTasks } from './core/store/actions/task.action';
+import { Store } from '@ngrx/store';
+import { selectAllTasks } from './core/store/selector/task.selector';
+import { selectAllCategories } from './core/store/selector/cat.selector';
+import { loadCategories } from './core/store/actions/cat.action';
+import { loadStatuses } from './core/store/actions/status.action';
 
 
 @Component({
@@ -25,27 +29,29 @@ export class App extends Root {
 	public tasks: Task[] = [];
 
 	constructor(
-		private dataCatStatusService: DataCatStatusService,
-		private dataTaskService: DataTaskService,
 		private router: Router,
+		private store: Store<{ tasks: Task[] }>,
 	) {
 		super()
 	}
 
 	ngOnInit(): void {
+		this.store.dispatch(loadTasks());
+		this.store.dispatch(loadCategories());
+		this.store.dispatch(loadStatuses());
 
-		this.dataCatStatusService.cats$
+		this.store.select(selectAllCategories)
 			.pipe(takeUntilDestroyed(this.destroyRef))
 			.subscribe((categories: Category[]) => {
-			this.categories = categories;
-		});
+				this.categories = categories;
+			});
 
-
-		this.dataTaskService.tasks$
+		
+		this.store.select(selectAllTasks)
 			.pipe(takeUntilDestroyed(this.destroyRef))
 			.subscribe((tasks: Task[]) => {
-			this.tasks = tasks;
-		});
+				this.tasks = tasks;
+			});
 	}
 
 	public filterByStatus(statusName: string): Task[] {
@@ -68,14 +74,5 @@ export class App extends Root {
 	public goToTasks(): void {
 		this.router.navigate(['']);
 	}
-
-	public isActiveCategory(name: string): boolean {
-		return name === this.selectedCategory?.name;
-	}
-
-	public setActiveCategory(category: Category | null): void {
-		this.selectedCategory = category;
-	}
-
 
 }

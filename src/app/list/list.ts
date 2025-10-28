@@ -1,11 +1,16 @@
 import { Component } from '@angular/core';
 import { Status, StatusNames, Task } from '../app.type';
-import { DataTaskService } from '../core/store/data-task-service';
-import { DataCatStatusService } from '../core/store/data-cat-status-service';
+import { DataTaskService } from '../core/repository/data-task-service';
+import { DataCatStatusService } from '../core/repository/data-cat-status-service';
 import { FilterObjectListPipe } from '../core/filter-object-list-pipe';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
+import { Store } from '@ngrx/store';
+import { selectAllTasks } from '../core/store/selector/task.selector';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Root } from '../core/components/root/root';
+import { selectAllStatuses } from '../core/store/selector/status.selector';
 
 @Component({
   selector: 'app-list',
@@ -14,7 +19,7 @@ import { Router } from '@angular/router';
   templateUrl: './list.html',
   styleUrl: './list.scss'
 })
-export class List {
+export class List extends Root{
 
 	public statusNumber: number = 0;
 	public statuses: Status[] = [];
@@ -27,27 +32,28 @@ export class List {
 
 
 	constructor(
-		private dataTaskService: DataTaskService,
 		private dataCatStatusService: DataCatStatusService,
-		private router: Router
-	) { }
+		private router: Router,
+		private store: Store<{ tasks: Task[] }>,
+	) { super(); }
 
 	ngOnInit(): void {
-		this.dataCatStatusService.statuses$.subscribe((statuses: Status[]) => {
-			this.statuses = statuses;
-			this.statusNumber = this.statuses.length;
-		});
-
-		this.dataTaskService.tasks$.subscribe((tasks: Task[]) => {
-			this.tasks = tasks;
-		});
-
-
-		this.dataTaskService.tasks$.subscribe((tasks: Task[]) => {
+		
+		this.store.select(selectAllTasks)
+			.pipe(takeUntilDestroyed(this.destroyRef))
+			.subscribe((tasks: Task[]) => {
 			this.tasks = tasks;
 			
 			this.allStatusCount = this.tasks.length;
 		});
+
+		this.store.select(selectAllStatuses)
+			.pipe(takeUntilDestroyed(this.destroyRef))
+			.subscribe((statues: Status[]) => {
+				this.statuses = statues;
+				this.statusNumber = this.statuses.length;
+
+			} );
 
 	}
 	

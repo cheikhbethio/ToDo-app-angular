@@ -3,9 +3,11 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { CategoryNames, StatusNames } from '../../app.type';
 import { CommonModule } from '@angular/common';
 import { ErrorDisplay } from '../../core/components/error-display/error-display';
-import { DataTaskService } from '../../core/store/data-task-service';
+import { DataTaskService } from '../../core/repository/data-task-service';
 import { Router } from '@angular/router';
 import { Root } from '../../core/components/root/root';
+import { Store } from '@ngrx/store';
+import { addTask } from '../../core/store/actions/task.action';
 
 @Component({
   selector: 'app-form',
@@ -22,7 +24,10 @@ export class Form extends Root implements OnInit  {
 	public taskForm!: FormGroup;
 	public categoryNames = [CategoryNames.Sante, CategoryNames.Travail, CategoryNames.Etude];
 
-	constructor(private dataTaskService: DataTaskService, private router: Router) {
+	constructor(
+		private router: Router,
+		private store: Store,
+	) {
 		super();
 	}
 
@@ -42,7 +47,7 @@ export class Form extends Root implements OnInit  {
 	}
 	
 	public onSubmit(): void {
-		this.dataTaskService.addTask(this.taskForm.value);
+		this.store.dispatch(addTask({ task: this.taskForm.value }));
 		this.taskForm.reset();
 		this.router.navigate(['/']);
 	}
