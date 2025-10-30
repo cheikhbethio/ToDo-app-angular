@@ -1,16 +1,14 @@
 import { Component } from '@angular/core';
 import { Status, StatusNames, Task } from '../app.type';
-import { DataTaskService } from '../core/repository/data-task-service';
-import { DataCatStatusService } from '../core/repository/data-cat-status-service';
 import { FilterObjectListPipe } from '../core/filter-object-list-pipe';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { selectAllTasks } from '../core/store/selector/task.selector';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Root } from '../core/components/root/root';
-import { selectAllStatuses } from '../core/store/selector/status.selector';
+import { selectStatuses } from '../core/store/reducers/status.reducers';
+import { selectTasks } from '../core/store/reducers/task.reducers';
 
 @Component({
   selector: 'app-list',
@@ -32,14 +30,13 @@ export class List extends Root{
 
 
 	constructor(
-		private dataCatStatusService: DataCatStatusService,
 		private router: Router,
 		private store: Store<{ tasks: Task[] }>,
 	) { super(); }
 
 	ngOnInit(): void {
 		
-		this.store.select(selectAllTasks)
+		this.store.select(selectTasks)
 			.pipe(takeUntilDestroyed(this.destroyRef))
 			.subscribe((tasks: Task[]) => {
 			this.tasks = tasks;
@@ -47,10 +44,10 @@ export class List extends Root{
 			this.allStatusCount = this.tasks.length;
 		});
 
-		this.store.select(selectAllStatuses)
+		this.store.select(selectStatuses)
 			.pipe(takeUntilDestroyed(this.destroyRef))
-			.subscribe((statues: Status[]) => {
-				this.statuses = statues;
+			.subscribe((statuses: Status[]) => {
+				this.statuses = statuses;
 				this.statusNumber = this.statuses.length;
 
 			} );

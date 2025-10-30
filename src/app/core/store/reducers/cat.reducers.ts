@@ -1,4 +1,4 @@
-import { createReducer, on } from "@ngrx/store";
+import { createFeature, createReducer, createSelector, on } from "@ngrx/store";
 import { produce } from "immer";
 import { loadCategoriesSuccess } from "../actions/cat.action";
 import { State } from "../type";
@@ -21,3 +21,19 @@ export const catReducer = createReducer(
 		})
 	),
 );
+
+
+export const {
+	name,
+	selectCategoriesState,
+	selectCategories
+} = createFeature({
+	name: 'categories',
+	reducer: catReducer,
+	extraSelectors: ({ selectCategories }) => ({
+		selectCategoryByName: (name: string) => createSelector(
+			selectCategories,
+			(categories) => categories.find(category => category.name === name)
+		)
+	})
+});

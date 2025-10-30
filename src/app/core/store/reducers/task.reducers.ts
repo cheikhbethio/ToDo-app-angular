@@ -1,4 +1,4 @@
-import { createReducer, on } from "@ngrx/store";
+import { createFeature, createReducer, createSelector, on } from "@ngrx/store";
 import { State } from "../type";
 import { addTask, deleteTask, loadTasksSuccess, updateTask } from "../actions/task.action";
 import { produce } from "immer";
@@ -40,3 +40,19 @@ export const taskReducer = createReducer(
 		})
 	),
 );
+
+export const {
+	name,
+	selectTasksState,
+	selectTasks,
+	selectTaskById,
+} = createFeature({
+	name: 'tasks',
+	reducer: taskReducer,
+	extraSelectors: ({ selectTasks }) => ({
+		selectTaskById: (taskId: string) => createSelector(
+			selectTasks,
+			(tasks) => tasks.find(task => task.id === taskId)
+		)
+	})
+});

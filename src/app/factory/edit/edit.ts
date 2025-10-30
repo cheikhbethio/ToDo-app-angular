@@ -14,8 +14,8 @@ import { DialogConfirmation } from '../../core/components/dialogs/dialog-confirm
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Root } from '../../core/components/root/root';
 import { Store } from '@ngrx/store';
-import { selectTaskById } from '../../core/store/selector/task.selector';
 import { deleteTask, updateTask } from '../../core/store/actions/task.action';
+import { selectTaskById } from '../../core/store/reducers/task.reducers';
 
 @Component({
 	selector: 'app-edit',

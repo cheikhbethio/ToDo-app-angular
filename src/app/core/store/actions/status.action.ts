@@ -1,9 +1,13 @@
-import { createAction, props } from "@ngrx/store";
+import {  createActionGroup, emptyProps, props } from "@ngrx/store";
 import { Status } from "../../../app.type";
 
-export const loadStatuses = createAction('[Status] Load Statuses');
-
-export const loadStatusesSuccess = createAction(
-	'[Status] Load Statuses Success',
-	props<{ statuses: Status[] }>()
-);	
+export const {
+	loadStatuses,
+	loadStatusesSuccess
+} = createActionGroup({
+	source: 'Status',
+	events: {
+		'Load Statuses': emptyProps(),
+		'Load Statuses Success': props<{ statuses: Status[] }>()
+	}
+});	

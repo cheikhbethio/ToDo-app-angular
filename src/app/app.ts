@@ -1,18 +1,17 @@
-import { Component, DestroyRef, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { Category, Status, Task } from './app.type';
+import { Category, Task } from './app.type';
 import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
-import { DataCatStatusService } from './core/repository/data-cat-status-service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Root } from './core/components/root/root';
 import { loadTasks } from './core/store/actions/task.action';
 import { Store } from '@ngrx/store';
-import { selectAllTasks } from './core/store/selector/task.selector';
-import { selectAllCategories } from './core/store/selector/cat.selector';
 import { loadCategories } from './core/store/actions/cat.action';
 import { loadStatuses } from './core/store/actions/status.action';
+import { selectCategories } from './core/store/reducers/cat.reducers';
+import { selectTasks } from './core/store/reducers/task.reducers';
 
 
 @Component({
@@ -40,14 +39,14 @@ export class App extends Root {
 		this.store.dispatch(loadCategories());
 		this.store.dispatch(loadStatuses());
 
-		this.store.select(selectAllCategories)
+		this.store.select(selectCategories)
 			.pipe(takeUntilDestroyed(this.destroyRef))
 			.subscribe((categories: Category[]) => {
 				this.categories = categories;
 			});
 
 		
-		this.store.select(selectAllTasks)
+		this.store.select(selectTasks)
 			.pipe(takeUntilDestroyed(this.destroyRef))
 			.subscribe((tasks: Task[]) => {
 				this.tasks = tasks;

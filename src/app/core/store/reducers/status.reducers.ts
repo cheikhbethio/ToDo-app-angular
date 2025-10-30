@@ -1,4 +1,4 @@
-import { createReducer, on } from "@ngrx/store";
+import { createFeature, createReducer, on } from "@ngrx/store";
 import { produce } from "immer";
 import { loadStatusesSuccess } from "../actions/status.action";
 import { State } from "../type";
@@ -21,3 +21,12 @@ export const statusReducer = createReducer(
 		})
 	),
 );
+
+export const {
+	name,
+	selectStatusesState,
+	selectStatuses
+} = createFeature({
+	name: 'statuses',
+	reducer: statusReducer
+});

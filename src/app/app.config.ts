@@ -6,9 +6,9 @@ import { provideStore } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { taskReducer } from './core/store/reducers/task.reducers';
-import { TaskEffects } from './core/store/effects/task.effect';
-import { CatEffect } from './core/store/effects/cat.effect';
-import { StatusEffect } from './core/store/effects/status.effect';
+import {  loadTasksEffect } from './core/store/effects/task.effect';
+import { loadCategoriesEffect } from './core/store/effects/cat.effect';
+import { loadStatusesEffect } from './core/store/effects/status.effect';
 import { statusReducer } from './core/store/reducers/status.reducers';
 import { catReducer } from './core/store/reducers/cat.reducers';
 
@@ -21,8 +21,8 @@ export const appConfig: ApplicationConfig = {
 			tasks: taskReducer,
 			statuses: statusReducer,
 			categories: catReducer
-		}), // register reducer at root
-    provideEffects([TaskEffects, CatEffect, StatusEffect]),
+		}),
+    provideEffects({loadTasksEffect, loadStatusesEffect, loadCategoriesEffect}),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
 ]
 };
